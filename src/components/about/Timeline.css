@@ -1,126 +1,355 @@
-/* Progress Stepper Bar */
-.stepper-navigation-bar {
-  position: relative;
-  margin-bottom: 2.5rem;
-  padding: 1.5rem 0;
-}
+/* =========================================================================
+   THE ITSA JOURNEY — Viewport-Locked 3D Coding Continuum Timeline
+   ========================================================================= */
 
-.stepper-track-line {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--color-border-subtle);
-  transform: translateY(-50%);
+.continuum-timeline-runway {
+  position: relative;
   z-index: 1;
+  height: 360vh;
+  background-color: var(--color-bg-base);
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-text-main);
 }
 
-.stepper-buttons-row {
-  position: relative;
+/* Locks the entire Timeline centered in the middle of the viewport while scrolling */
+.continuum-sticky-viewport {
+  position: sticky;
+  top: 0;
+  height: 100vh;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  z-index: 2;
-  overflow-x: auto;
-  gap: 1rem;
+  padding: 5.25rem 1.5rem 2.25rem;
 }
 
-.stepper-node-btn {
-  background: transparent;
-  border: none;
-  cursor: pointer;
+.continuum-grid {
+  display: grid;
+  grid-template-columns: minmax(340px, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: center;
+  width: 100%;
+}
+
+/* --- LEFT COLUMN: 3D CODING SCULPTURE STAGE --- */
+.continuum-stage-col {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  justify-content: space-between;
   gap: 0.75rem;
-  transition: all var(--transition-base);
-  min-width: 120px;
 }
 
-.node-ring {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--color-bg-base);
-  border: 2px solid var(--color-border-medium);
+.continuum-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.continuum-header .about-section-title {
+  margin-bottom: 0;
+  text-wrap: balance;
+}
+
+.continuum-canvas-frame {
+  position: relative;
+  width: 100%;
+  height: clamp(270px, 44vh, 410px);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all var(--transition-base);
 }
 
-.node-core {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: transparent;
-  transition: background var(--transition-fast);
+.continuum-sculpture-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
 }
 
-.stepper-node-btn.passed .node-ring,
-.stepper-node-btn.active .node-ring {
-  border-color: var(--color-lavender);
-  box-shadow: 0 0 16px var(--color-lavender-glow);
+.continuum-sculpture-canvas:active {
+  cursor: grabbing;
 }
 
-.stepper-node-btn.passed .node-core,
-.stepper-node-btn.active .node-core {
-  background: var(--color-lavender);
-}
-
-.node-phase {
-  font-size: 0.78rem;
-  color: var(--color-text-muted);
-  font-weight: 600;
-  transition: color var(--transition-fast);
-  text-align: center;
-}
-
-.stepper-node-btn.active .node-phase {
-  color: var(--color-lavender);
-  font-weight: 700;
-}
-
-/* Showcase Spec Card */
-.stepper-showcase-card {
-  background: var(--color-bg-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--color-border-medium, rgba(255, 255, 255, 0.15));
-  border-radius: var(--radius-lg);
-  padding: 2.5rem;
-  box-shadow: var(--shadow-md), 0 0 20px rgba(183, 147, 210, 0.08);
-}
-
-.showcase-top-meta {
+/* Minimal Unboxed Scrubber & Progress Hairline */
+.continuum-controls {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.continuum-scrubber-row {
+  display: flex;
   align-items: center;
-  font-size: 0.78rem;
-  color: var(--color-lavender);
+  gap: 0.5rem;
+}
+
+.continuum-index-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0.45rem 0.65rem;
+  min-width: 40px;
+  min-height: 40px;
+  font-size: 0.82rem;
   font-weight: 700;
-  margin-bottom: 1rem;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.34);
+  cursor: pointer;
+  border-radius: 6px;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.meta-tag {
-  background: var(--color-lavender-dim);
-  border: 1px solid var(--color-lavender-border);
-  padding: 0.25rem 0.65rem;
-  border-radius: var(--radius-pill);
+.continuum-index-btn:hover {
+  color: rgba(255, 255, 255, 0.82);
+  background: rgba(183, 147, 210, 0.08);
 }
 
-.showcase-title {
+.continuum-index-btn.is-active {
+  color: #f4ecfc;
+  background: rgba(183, 147, 210, 0.14);
+}
+
+.continuum-index-btn:focus-visible {
+  outline: 2px solid var(--color-lavender);
+  outline-offset: 2px;
+}
+
+.continuum-drag-hint {
+  margin-left: auto;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.34);
+  user-select: none;
+}
+
+.continuum-progress-rail {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.continuum-progress-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(183, 147, 210, 0.5), #e5cff7);
+  transform-origin: left center;
+}
+
+.continuum-active-caption {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-lavender);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- RIGHT COLUMN: IN-PLACE LOCKED TIMELINE STACK --- */
+.continuum-chapters-col {
+  position: relative;
+  width: 100%;
+}
+
+.continuum-chapters-inner {
+  position: relative;
+  padding-left: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.continuum-spine-track {
+  position: absolute;
+  top: 1.55rem;
+  bottom: 1.55rem;
+  left: 6px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.continuum-spine-beam {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(183, 147, 210, 0.55) 0%, #ead7fa 100%);
+  transform-origin: top center;
+  box-shadow: 0 0 12px rgba(183, 147, 210, 0.55);
+}
+
+.continuum-chapter-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.continuum-chapter {
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.continuum-chapter:last-child {
+  border-bottom: 0;
+}
+
+.continuum-chapter-trigger {
+  position: relative;
+  width: 100%;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  padding: clamp(1.1rem, 2.2vh, 1.55rem) 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: inherit;
+  opacity: 0.44;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.continuum-chapter.is-passed .continuum-chapter-trigger {
+  opacity: 0.62;
+}
+
+.continuum-chapter-trigger:hover {
+  opacity: 0.85;
+}
+
+.continuum-chapter.is-active .continuum-chapter-trigger {
+  opacity: 1;
+}
+
+.continuum-chapter-trigger:focus-visible {
+  outline: 2px solid var(--color-lavender);
+  outline-offset: 6px;
+  border-radius: 6px;
+  opacity: 1;
+}
+
+/* Precision Spine Node Marker */
+.continuum-chapter-node {
+  position: absolute;
+  left: calc(-1 * clamp(1.75rem, 3vw, 2.5rem) + 2px);
+  top: calc(clamp(1.1rem, 2.2vh, 1.55rem) + 0.3rem);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-bg-base);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  transition: border-color 0.28s ease, background-color 0.28s ease,
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+}
+
+.continuum-chapter.is-passed .continuum-chapter-node {
+  border-color: rgba(183, 147, 210, 0.65);
+  background: rgba(183, 147, 210, 0.35);
+}
+
+.continuum-chapter.is-active .continuum-chapter-node {
+  background: #e6d1f7;
+  border-color: #ffffff;
+  transform: scale(1.28);
+  box-shadow: 0 0 16px rgba(183, 147, 210, 0.85);
+}
+
+/* Unboxed Typographic Metadata */
+.continuum-chapter-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.52);
+  transition: color 0.28s ease;
+}
+
+.continuum-chapter.is-active .continuum-chapter-meta {
+  color: var(--color-lavender);
+}
+
+.continuum-chapter-sep {
+  opacity: 0.4;
+}
+
+/* Refined Syne Display Weight & Tracking so letters like M and A stay crisp and separated */
+.continuum-chapter-title {
   font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
-  font-weight: 800;
+  font-size: clamp(1.35rem, 2.15vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: 0.012em;
+  line-height: 1.2;
   color: var(--color-warm-white);
-  margin-bottom: 0.75rem;
+  margin: 0;
+  text-wrap: balance;
 }
 
-.showcase-detail {
-  font-size: 1rem;
-  color: var(--color-text-secondary);
-  line-height: 1.7;
-  max-width: 800px;
+/* Smooth Grid-Row Accordion Reveal for Active Era Description */
+.continuum-detail-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.32s ease;
+}
+
+.continuum-chapter.is-active .continuum-detail-collapse {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.continuum-detail-inner {
+  overflow: hidden;
+}
+
+.continuum-chapter-detail {
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.08vw, 1.04rem);
+  line-height: 1.68;
+  color: #dad4e6;
+  max-width: 54ch;
+  margin: 0.45rem 0 0.25rem;
+}
+
+/* --- RESPONSIVE: MOBILE & TABLET --- */
+@media (max-width: 900px) {
+  .continuum-timeline-runway {
+    height: auto;
+  }
+
+  .continuum-sticky-viewport {
+    position: relative;
+    top: auto;
+    height: auto;
+    padding: clamp(3.75rem, 7vw, 5rem) 1.5rem;
+  }
+
+  .continuum-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .continuum-canvas-frame {
+    height: 290px;
+  }
+
+  .continuum-chapters-inner {
+    padding-left: 1.75rem;
+  }
+
+  .continuum-chapter-node {
+    left: calc(-1.75rem + 2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .continuum-chapter-trigger,
+  .continuum-chapter-node,
+  .continuum-detail-collapse {
+    transition: none;
+  }
 }

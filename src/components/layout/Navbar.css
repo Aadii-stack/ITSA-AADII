@@ -1,13 +1,33 @@
 :root {
-  --nav-bg: #000000;
-  --nav-link: #bdbdbd;
+  --nav-bg: #08070b;
+  --nav-border: rgba(183, 147, 210, 0.34);
+  --nav-border-scrolled: rgba(183, 147, 210, 0.54);
+  --nav-link: #b8bdd0;
   --nav-link-hover: #ffffff;
-  --nav-radius: 28px;   /* bottom corner radius */
-  --flare: 22px;        /* concave top-corner "ears" */
+  --nav-radius: 26px; /* bottom corner radius */
+  --flare: 22px;      /* concave top-corner "ears" radius */
+}
+
+/* Continuous top hairline connecting seamlessly into both concave ears */
+.navbar-top-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  z-index: 999;
+  background: var(--nav-border);
+  pointer-events: none;
+  transition: background-color 0.3s ease;
+}
+
+.navbar-top-rail.is-scrolled {
+  background: var(--nav-border-scrolled);
 }
 
 /* ---------- Navbar Container ---------- */
 .navbar-wrap {
+  --active-nav-border: var(--nav-border);
   position: fixed;
   top: 0;
   left: 50%;
@@ -15,7 +35,11 @@
   width: fit-content;
   max-width: calc(100% - 2 * var(--flare) - 16px);
   transform: translate(-50%, -100%);
-  animation: nav-slide-down 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+  animation: nav-slide-down 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+}
+
+.navbar-wrap.is-scrolled {
+  --active-nav-border: var(--nav-border-scrolled);
 }
 
 .navbar {
@@ -23,79 +47,124 @@
   display: flex;
   align-items: center;
   gap: 32px;
-  height: 66px;
-  padding: 0 24px;
+  height: 64px;
+  padding: 0 26px;
   background: var(--nav-bg);
   border-radius: 0 0 var(--nav-radius) var(--nav-radius);
-  border: 1px solid rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--active-nav-border);
   border-top: none;
-  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 255, 255, 0.04);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.78), 0 0 24px rgba(183, 147, 210, 0.08);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
-/* Concave flares at the top-left / top-right corners */
+.navbar-wrap.is-scrolled .navbar {
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.88), 0 0 28px rgba(183, 147, 210, 0.16);
+}
+
+/*
+ * Pixel-aligned concave flares at top-left and top-right corners:
+ * - Outer arc (r = --flare) meets y = 1px at top hairline and x = -1px at navbar border.
+ * - Inner arc (r = --flare + 1px) meets y = 0px at top edge and x = 0px inside navbar,
+ *   seamlessly masking the vertical border along y = 0..23px with zero interior seam.
+ */
 .navbar::before,
 .navbar::after {
   content: "";
   position: absolute;
   top: 0;
-  width: var(--flare);
-  height: var(--flare);
+  width: calc(var(--flare) + 2px);
+  height: calc(var(--flare) + 1px);
   pointer-events: none;
+  z-index: 2;
 }
 
 .navbar::before {
-  left: calc(var(--flare) * -1);
-  background: radial-gradient(circle at 0 100%, transparent var(--flare), var(--nav-bg) calc(var(--flare) + 0.5px));
+  left: calc(var(--flare) * -1 - 1px);
+  background: radial-gradient(
+    circle at 0 100%,
+    transparent calc(var(--flare) - 0.35px),
+    var(--active-nav-border) var(--flare),
+    var(--active-nav-border) calc(var(--flare) + 0.9px),
+    var(--nav-bg) calc(var(--flare) + 1.35px)
+  );
 }
 
 .navbar::after {
-  right: calc(var(--flare) * -1);
-  background: radial-gradient(circle at 100% 100%, transparent var(--flare), var(--nav-bg) calc(var(--flare) + 0.5px));
+  right: calc(var(--flare) * -1 - 1px);
+  background: radial-gradient(
+    circle at 100% 100%,
+    transparent calc(var(--flare) - 0.35px),
+    var(--active-nav-border) var(--flare),
+    var(--active-nav-border) calc(var(--flare) + 0.9px),
+    var(--nav-bg) calc(var(--flare) + 1.35px)
+  );
 }
 
 /* Brand on Left */
 .brand {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
   color: #ffffff;
   text-decoration: none;
-  font-size: 20px;
+  font-family: var(--font-display);
+  font-size: 19px;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
   flex-shrink: 0;
 }
 
 .brand-logo-img {
-  width: 52px;
-  height: 52px;
+  width: 44px;
+  height: 44px;
   object-fit: contain;
   flex-shrink: 0;
-  transition: transform 0.25s ease;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), filter 0.28s ease;
 }
 
 .brand:hover .brand-logo-img {
   transform: scale(1.08);
+  filter: drop-shadow(0 0 10px rgba(183, 147, 210, 0.4));
 }
 
 /* Navigation Links */
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 26px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .nav-links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
   color: var(--nav-link);
   text-decoration: none;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 500;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   white-space: nowrap;
+  flex-shrink: 0;
+  padding: 7px 0;
   transition: color 0.2s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(183, 147, 210, 0.72);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 999px;
 }
 
 .nav-links a:hover,
@@ -103,10 +172,30 @@
   color: var(--nav-link-hover);
 }
 
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after {
+  transform: scaleX(1);
+}
+
 .nav-links a.active {
-  color: var(--color-lavender);
+  color: #ffffff;
   font-weight: 600;
-  text-shadow: 0 0 12px var(--color-lavender-glow);
+}
+
+.nav-links a.active::after {
+  transform: scaleX(0);
+}
+
+.nav-active-underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: #c8a4e3;
+  box-shadow: 0 0 10px rgba(183, 147, 210, 0.65);
+  pointer-events: none;
 }
 
 /* Mobile Hamburger Button */
@@ -127,7 +216,7 @@
 }
 
 .navbar-hamburger-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(183, 147, 210, 0.14);
 }
 
 /* Focus styles */
@@ -152,12 +241,13 @@ button:focus-visible {
 .mobile-nav-drawer {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(16px);
+  background: rgba(6, 5, 10, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   z-index: 1100;
   opacity: 0;
   visibility: hidden;
-  transition: all 0.35s ease;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
   display: flex;
   align-items: flex-end;
 }
@@ -169,10 +259,10 @@ button:focus-visible {
 
 .mobile-drawer-inner {
   width: 100%;
-  background: #0d0a14;
+  background: #0e0b16;
   border-top: 1px solid rgba(183, 147, 210, 0.35);
   border-radius: 24px 24px 0 0;
-  padding: 28px 24px 36px;
+  padding: 26px 24px 36px;
   transform: translateY(100%);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -185,14 +275,16 @@ button:focus-visible {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
-.circuit-tag {
+.drawer-brand-label {
   color: #b793d2;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .drawer-close-btn {

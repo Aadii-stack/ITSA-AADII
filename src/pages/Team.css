@@ -3,111 +3,117 @@
   background-color: var(--color-bg-base);
   color: var(--color-text-main);
   min-height: 100vh;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 .team-ambient-grid {
   position: absolute;
   inset: 0;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-  background-size: 60px 60px;
+  background-image:
+    linear-gradient(to right, rgba(183, 147, 210, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(183, 147, 210, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
   pointer-events: none;
   z-index: 0;
-  mask-image: radial-gradient(circle at 50% 15%, black 0%, transparent 80%);
-  -webkit-mask-image: radial-gradient(circle at 50% 15%, black 0%, transparent 80%);
+  mask-image: radial-gradient(circle at 50% 14%, black 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(circle at 50% 14%, black 0%, transparent 78%);
 }
 
 .team-hero-header {
   position: relative;
   z-index: 2;
-  padding: clamp(6.5rem, 10vw, 8rem) 1.5rem 2.5rem 1.5rem;
+  padding: clamp(6.75rem, 11vw, 8.75rem) 1.5rem 3.5rem;
   text-align: center;
-  border-bottom: 1px solid var(--color-border-subtle);
-  background: radial-gradient(ellipse at 50% 0%, rgba(183, 147, 210, 0.1) 0%, transparent 70%);
+  border-bottom: 1px solid rgba(183, 147, 210, 0.14);
+  background: radial-gradient(ellipse at 50% 0%, rgba(183, 147, 210, 0.14) 0%, transparent 68%);
 }
 
-.team-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.78rem;
-  color: var(--color-lavender);
+.team-hero-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.team-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  padding: 0.35rem 0.85rem;
-  background: var(--color-lavender-dim);
-  border: 1px solid var(--color-lavender-border);
-  border-radius: var(--radius-pill);
-  margin-bottom: 1.25rem;
-}
-
-.team-badge .circuit-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-lavender);
-  box-shadow: 0 0 8px var(--color-lavender-glow);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-lavender);
+  margin-bottom: 0.9rem;
 }
 
 .team-main-title {
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-size: clamp(2.4rem, 5vw, 4rem);
   font-weight: 800;
   color: var(--color-warm-white);
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  margin-bottom: 1rem;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  margin: 0 0 1.15rem;
 }
 
 .team-main-subtitle {
-  font-size: 1.05rem;
+  font-size: clamp(0.98rem, 1.3vw, 1.08rem);
   color: var(--color-text-secondary);
-  line-height: 1.65;
-  max-width: 720px;
-  margin: 0 auto 2rem auto;
+  line-height: 1.68;
+  max-width: 680px;
+  margin: 0 auto 2.25rem;
 }
 
 .team-quick-jumps {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: 0.85rem;
   flex-wrap: wrap;
 }
 
-.team-jump-chip {
+.team-jump-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.6rem 1.25rem;
+  gap: 0.55rem;
+  padding: 0.75rem 1.45rem;
   min-height: 44px;
-  font-size: 0.82rem;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--color-text-secondary);
-  background: var(--color-bg-card);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-pill);
+  background: rgba(15, 13, 21, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
   text-decoration: none;
-  transition: all var(--transition-fast);
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), border-color 240ms ease, background-color 240ms ease, color 240ms ease, box-shadow 240ms ease;
 }
 
-.team-jump-chip:focus-visible {
+.team-jump-btn:hover {
+  color: #ffffff;
+  border-color: rgba(183, 147, 210, 0.45);
+  background: rgba(183, 147, 210, 0.12);
+  transform: translateY(-2px);
+}
+
+.team-jump-btn.active {
+  color: #08070b;
+  background: linear-gradient(135deg, #f3ebfa 0%, #c8a7e0 48%, #9e74c1 100%);
+  border-color: transparent;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(183, 147, 210, 0.3);
+}
+
+.team-jump-btn:focus-visible {
   outline: 2px solid var(--color-lavender);
   outline-offset: 3px;
 }
 
-.team-jump-chip:hover {
-  color: var(--color-text-main);
-  border-color: var(--color-lavender-border);
-  background: var(--color-bg-card-hover);
-  transform: translateY(-2px);
+.team-section-anchor {
+  scroll-margin-top: 84px;
 }
 
-.team-jump-chip.active {
-  color: var(--color-lavender);
-  border-color: var(--color-lavender-border);
-  background: var(--color-lavender-dim);
+@media (prefers-reduced-motion: reduce) {
+  .team-jump-btn {
+    transition: none;
+    transform: none;
+  }
 }

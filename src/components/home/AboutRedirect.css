@@ -1,63 +1,255 @@
 .about-redirect-section {
-  background-color: #0c0c0c;
-  padding: 60px 6%;
+  background-color: #08070b;
+  padding: clamp(56px, 7vw, 92px) 6%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .about-redirect-card {
-  max-width: 1250px;
+  --cx: 50%;
+  --cy: 50%;
+  position: relative;
+  max-width: 1220px;
   margin: 0 auto;
-  background: linear-gradient(90deg, #141414 0%, #16111f 100%);
-  border: 1px solid rgba(183, 147, 210, 0.25);
-  border-radius: 20px;
-  padding: 45px 50px;
-  display: flex;
-  justify-content: space-between;
+  background: linear-gradient(135deg, #110f1a 0%, #0d0b14 55%, #140f21 100%);
+  border: 1px solid rgba(183, 147, 210, 0.24);
+  border-radius: 24px;
+  padding: clamp(32px, 5vw, 56px);
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
   align-items: center;
-  gap: 30px;
-  flex-wrap: wrap;
+  gap: clamp(28px, 4vw, 52px);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.3s ease;
 }
 
-.gold-sub {
-  color: #b793d2;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 3px;
-  text-transform: uppercase;
+.about-redirect-card:hover {
+  border-color: rgba(183, 147, 210, 0.45);
+}
+
+.about-card-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--cx) var(--cy),
+    rgba(183, 147, 210, 0.14) 0%,
+    transparent 65%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.about-redirect-card:hover .about-card-spotlight {
+  opacity: 1;
+}
+
+.about-redirect-text {
+  position: relative;
+  z-index: 2;
+}
+
+.about-kicker {
   display: block;
-  margin-bottom: 8px;
+  color: #b793d2;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
 }
 
 .about-redirect-text h2 {
-  font-size: clamp(1.6rem, 3vw, 2.4rem);
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.2vw, 2.7rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
   color: #ffffff;
-  margin-bottom: 8px;
+  margin: 0 0 14px 0;
+  text-wrap: balance;
 }
 
 .about-redirect-text p {
-  color: #aaaaaa;
-  font-size: 0.92rem;
-  max-width: 650px;
+  color: var(--color-text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  max-width: 580px;
+  margin: 0 0 28px 0;
 }
 
-.about-cta-btn {
-  background-color: #b793d2;
-  color: #000000;
-  padding: 14px 28px;
-  border-radius: 30px;
-  font-weight: 800;
-  font-size: 0.85rem;
-  letter-spacing: 1.5px;
+.about-redirect-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Signature Hero-Matched Luminous Pill CTA */
+.about-primary-cta {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 9999px;
   text-decoration: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(220, 200, 245, 0.85) 50%, rgba(195, 220, 255, 0.95) 100%);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5), 0 0 20px rgba(183, 147, 210, 0.22);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+.about-primary-cta:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.62), 0 0 28px rgba(183, 147, 210, 0.38);
+}
+
+.about-primary-cta-inner {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  transition: all 0.3s ease;
+  gap: 9px;
+  height: 46px;
+  padding: 0 24px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #ffffff 0%, #f6efff 50%, #eef5ff 100%);
+  color: #08070b;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
   white-space: nowrap;
 }
 
-.about-cta-btn:hover {
-  background-color: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(183, 147, 210, 0.2);
+.about-primary-cta:hover .cta-arrow {
+  transform: translateX(3px);
+}
+
+.cta-arrow,
+.secondary-arrow {
+  transition: transform 0.22s ease;
+}
+
+.about-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #e2d1f9;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 8px 4px;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.about-secondary-link:hover {
+  color: #ffffff;
+}
+
+.about-secondary-link:hover .secondary-arrow {
+  transform: translateX(4px);
+}
+
+/* Right Side: Committee Portraits Preview */
+.about-roster-preview {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 18px;
+  background: rgba(8, 7, 11, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.roster-avatars-row {
+  display: flex;
+  align-items: center;
+}
+
+.roster-avatar-frame {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #0e0b16;
+  background: radial-gradient(circle at top, #271d38 0%, #0e0c15 100%);
+  margin-left: -14px;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+}
+
+.roster-avatar-frame:first-child {
+  margin-left: 0;
+}
+
+.roster-avatar-frame:hover {
+  transform: translateY(-5px) scale(1.08);
+  border-color: #b793d2;
+  z-index: 5;
+}
+
+.roster-avatar-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.roster-avatar-more {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  margin-left: -14px;
+  border: 2px solid #0e0b16;
+  background: rgba(183, 147, 210, 0.16);
+  color: #e2d1f9;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+}
+
+.roster-preview-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  text-align: right;
+}
+
+.roster-caption-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.roster-caption-meta {
+  font-size: 0.74rem;
+  color: #b793d2;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 960px) {
+  .about-redirect-card {
+    grid-template-columns: 1fr;
+  }
+
+  .about-roster-preview {
+    align-items: flex-start;
+  }
+
+  .roster-preview-caption {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-primary-cta,
+  .roster-avatar-frame {
+    transition: none;
+  }
 }

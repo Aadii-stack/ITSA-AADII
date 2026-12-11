@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import TechText from '../ui/TechText';
-import heroVideo from '../../assets/hero_section.mp4';
+import LetterGlitch from './LetterGlitch';
 import './Hero.css';
 
 export default function Hero() {
@@ -48,16 +48,26 @@ export default function Hero() {
 
   return (
     <section className="hero-container" id="hero" ref={heroWrapperRef}>
-      {/* Video Background */}
-      <div className="hero-video-bg" aria-hidden="true">
-        <video
-          className="hero-bg-video"
-          src={heroVideo}
-          preload="metadata"
-          autoPlay
-          loop
-          muted
-          playsInline
+      {/* Interactive LetterGlitch Background */}
+      <div className="hero-glitch-bg" aria-hidden="true">
+        <LetterGlitch
+          backgroundColor="#08070b"
+          baseColor="#b793d2"
+          glitchColors={['#b793d2', '#8f5fe8', '#e2d1f9', '#ffffff']}
+          fontSize={14}
+          spacing={0.6}
+          density={0.88}
+          baseOpacity={0.25}
+          glitchAmount={0.6}
+          speed={1}
+          smooth={true}
+          interactive={true}
+          cursorRadius={160}
+          clickEffect="tear"
+          flow={0.55}
+          centerFade={0.35}
+          edgeFade={0.08}
+          intro={true}
         />
         <div className="hero-video-overlay" />
       </div>

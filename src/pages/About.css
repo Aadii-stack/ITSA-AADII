@@ -2,7 +2,7 @@
   position: relative;
   background-color: var(--color-bg-base);
   color: var(--color-text-main);
-  overflow: hidden;
+  overflow-x: clip;
   min-height: 100vh;
 }
 
@@ -10,138 +10,157 @@
 .about-ambient-grid {
   position: absolute;
   inset: 0;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-  background-size: 60px 60px;
+  background-image:
+    linear-gradient(to right, rgba(183, 147, 210, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(183, 147, 210, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
   pointer-events: none;
   z-index: 0;
-  mask-image: radial-gradient(circle at 50% 20%, black 0%, transparent 80%);
-  -webkit-mask-image: radial-gradient(circle at 50% 20%, black 0%, transparent 80%);
+  mask-image: radial-gradient(circle at 50% 18%, black 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(circle at 50% 18%, black 0%, transparent 78%);
 }
 
 /* Bottom CTA Navigation Section */
 .about-bottom-cta-section {
   position: relative;
   z-index: 1;
-  padding: 5rem 1.5rem;
+  padding: 4.5rem 1.5rem 6rem;
 }
 
 .about-cta-card {
   position: relative;
-  background: var(--color-bg-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--color-border-medium, rgba(255, 255, 255, 0.15));
-  border-radius: var(--radius-lg);
-  padding: 2.5rem 2.25rem;
+  background: linear-gradient(145deg, rgba(20, 17, 29, 0.92) 0%, rgba(10, 9, 15, 0.96) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(183, 147, 210, 0.24);
+  border-radius: 24px;
+  padding: clamp(2rem, 4vw, 3rem) clamp(1.75rem, 4vw, 3rem);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 2rem;
+  gap: 2.25rem;
   overflow: hidden;
   max-width: 1200px;
   margin: 0 auto;
-  box-shadow: var(--shadow-md), 0 0 25px rgba(183, 147, 210, 0.1);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .cta-ambient-glow {
   position: absolute;
-  top: -50%;
-  left: -20%;
-  width: 350px;
-  height: 350px;
-  background: radial-gradient(circle, var(--color-lavender-dim) 0%, transparent 70%);
+  top: -45%;
+  left: -12%;
+  width: 440px;
+  height: 440px;
+  background: radial-gradient(circle, rgba(183, 147, 210, 0.2) 0%, transparent 68%);
   pointer-events: none;
+}
+
+.cta-card-left {
+  position: relative;
+  z-index: 1;
+}
+
+.about-cta-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--color-lavender);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
 }
 
 .about-cta-title {
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 3vw, 2rem);
-  font-weight: 800;
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  font-weight: 700;
   color: var(--color-warm-white);
-  margin: 0.5rem 0;
-  letter-spacing: -0.02em;
+  margin: 0 0 0.6rem;
+  letter-spacing: 0.008em;
 }
 
 .about-cta-sub {
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   color: var(--color-text-secondary);
   margin: 0;
-  max-width: 580px;
-  line-height: 1.6;
+  max-width: 560px;
+  line-height: 1.65;
 }
 
 .cta-card-buttons {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.9rem;
   flex-wrap: wrap;
+  flex-shrink: 0;
 }
 
-/* Custom Engineered Buttons */
-.cta-btn {
+/* Hero-matched Luminous Pill Primary CTA */
+.about-cta-primary {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.25rem;
-  font-size: 0.82rem;
-  font-weight: 700;
-  border-radius: var(--radius-xs);
-  text-decoration: none;
-  transition: all var(--transition-fast);
-  letter-spacing: 0.03em;
-}
-
-.cta-btn-primary {
-  background: var(--color-lavender);
+  gap: 0.55rem;
+  padding: 0.85rem 1.7rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #f3ebfa 0%, #c8a7e0 48%, #9e74c1 100%);
   color: #08070b;
-  border: 1px solid var(--color-lavender);
-  box-shadow: 0 4px 16px var(--color-lavender-glow);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  box-shadow: 0 8px 28px rgba(183, 147, 210, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
 }
 
-.cta-btn-primary:hover {
-  background: var(--color-lavender-hover);
-  border-color: var(--color-lavender-hover);
+.about-cta-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(183, 147, 210, 0.4);
+  box-shadow: 0 14px 36px rgba(183, 147, 210, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
-.cta-btn-secondary {
-  background: var(--color-bg-surface);
-  color: var(--color-text-main);
-  border: 1px solid var(--color-border-subtle);
+.about-cta-primary:focus-visible,
+.about-cta-secondary:focus-visible {
+  outline: 2px solid var(--color-lavender);
+  outline-offset: 3px;
 }
 
-.cta-btn-secondary:hover {
-  background: var(--color-bg-card-hover);
-  border-color: var(--color-lavender-border);
-  color: var(--color-lavender);
-  transform: translateY(-2px);
-}
-
-.circuit-tag {
+/* Refined Dark Glass Secondary CTA */
+.about-cta-secondary {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.75rem;
-  color: var(--color-lavender);
-  letter-spacing: 0.08em;
-  margin-bottom: 0.5rem;
+  gap: 0.55rem;
+  padding: 0.85rem 1.45rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(183, 147, 210, 0.26);
+  color: var(--color-warm-white);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
 }
 
-.circuit-box {
-  background: var(--color-lavender-dim);
-  border: 1px solid var(--color-lavender-border);
-  padding: 0.15rem 0.4rem;
-  border-radius: 2px;
-  font-size: 0.7rem;
+.about-cta-secondary:hover {
+  background: rgba(183, 147, 210, 0.12);
+  border-color: rgba(183, 147, 210, 0.55);
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
-@media (max-width: 840px) {
+@media (max-width: 880px) {
   .about-cta-card {
     flex-direction: column;
     align-items: flex-start;
-    padding: 2rem 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-cta-primary,
+  .about-cta-secondary {
+    transition: none;
+    transform: none;
   }
 }

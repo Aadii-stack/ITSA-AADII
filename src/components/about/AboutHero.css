@@ -1,134 +1,159 @@
 .about-hero-section {
-  padding: clamp(6.5rem, 10vw, 8rem) 1.5rem 4rem 1.5rem;
+  padding: clamp(7.25rem, 11vw, 9rem) 1.5rem clamp(4rem, 6vw, 5.5rem);
   background-color: var(--color-bg-base);
   border-bottom: 1px solid var(--color-border-subtle);
   color: var(--color-text-main);
   position: relative;
+  overflow: hidden;
 }
 
-.about-hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.8rem;
-  color: var(--color-lavender);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  margin-bottom: 1.5rem;
-  background: var(--color-lavender-dim);
-  border: 1px solid var(--color-lavender-border);
-  padding: 0.35rem 0.85rem;
-  border-radius: var(--radius-pill);
-}
-
-.about-hero-badge .circuit-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-lavender);
-  box-shadow: 0 0 8px var(--color-lavender-glow);
-}
-
-.badge-sep {
-  color: var(--color-lavender-border);
+.about-hero-aura {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(95vw, 960px);
+  height: 480px;
+  background: radial-gradient(ellipse at center, rgba(183, 147, 210, 0.14) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .about-hero-grid {
+  position: relative;
+  z-index: 2;
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 3.5rem;
+  grid-template-columns: 1.18fr 1fr;
+  gap: clamp(2.25rem, 4.5vw, 4rem);
   align-items: center;
+}
+
+.about-hero-kicker {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-lavender);
+  margin-bottom: 1rem;
 }
 
 .about-hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 4.5vw, 3.8rem);
-  font-weight: 800;
+  font-size: clamp(2.45rem, 4.6vw, 3.85rem);
+  font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: var(--color-warm-white);
-  margin-bottom: 1.25rem;
+  letter-spacing: 0.005em;
+  color: #ffffff;
+  margin-bottom: 1.35rem;
+  text-wrap: balance;
 }
 
 .about-title-accent {
   color: var(--color-lavender);
-  text-shadow: 0 0 25px var(--color-lavender-glow);
+  text-shadow: 0 0 28px rgba(183, 147, 210, 0.3);
 }
 
 .about-hero-lead {
-  font-size: 1.1rem;
+  font-size: clamp(1rem, 1.35vw, 1.12rem);
   color: var(--color-text-secondary);
-  line-height: 1.65;
-  max-width: 600px;
+  line-height: 1.7;
+  max-width: 580px;
 }
 
+/* Interactive Charter Card */
 .about-hero-interactive-card {
-  background: var(--color-bg-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, #13111d 0%, #0d0b14 100%);
+  border: 1px solid rgba(183, 147, 210, 0.24);
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: var(--shadow-md), 0 0 20px rgba(183, 147, 210, 0.08);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.6), 0 0 28px rgba(183, 147, 210, 0.08);
 }
 
 .about-hero-card-tabs {
   display: flex;
-  border-bottom: 1px solid var(--color-border-subtle);
-  background: var(--color-bg-surface);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(8, 7, 11, 0.55);
 }
 
 .about-hero-tab-btn {
+  position: relative;
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.85rem 0.5rem;
+  padding: 1rem 0.75rem;
+  min-height: 48px;
   background: transparent;
   border: none;
-  border-bottom: 2px solid transparent;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  white-space: nowrap;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .about-hero-tab-btn:hover {
-  color: var(--color-text-main);
-  background: var(--color-lavender-dim);
+  color: #ffffff;
+  background: rgba(183, 147, 210, 0.06);
 }
 
 .about-hero-tab-btn.active {
-  color: var(--color-lavender);
-  border-bottom-color: var(--color-lavender);
-  background: var(--color-lavender-dim);
+  color: #e6d6f5;
+  background: rgba(183, 147, 210, 0.09);
+}
+
+.tab-active-underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: #b793d2;
+  box-shadow: 0 0 12px rgba(183, 147, 210, 0.6);
 }
 
 .about-hero-card-body {
-  padding: 2.25rem 2rem;
-  min-height: 190px;
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  min-height: 220px;
   display: flex;
   align-items: center;
 }
 
+.about-card-content {
+  width: 100%;
+}
+
+.about-card-index {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--color-lavender);
+  margin-bottom: 0.65rem;
+}
+
 .about-card-heading {
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: clamp(1.3rem, 2.1vw, 1.55rem);
   font-weight: 700;
-  color: var(--color-warm-white);
+  color: #ffffff;
   margin-bottom: 0.75rem;
+  letter-spacing: 0.02em;
 }
 
 .about-card-desc {
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   color: var(--color-text-secondary);
-  line-height: 1.65;
-  font-style: italic;
+  line-height: 1.7;
+  margin: 0;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 920px) {
   .about-hero-grid {
     grid-template-columns: 1fr;
     gap: 2.5rem;

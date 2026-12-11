@@ -1,82 +1,77 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight, ArrowRight } from 'lucide-react';
+import { homeRecentEvents } from '../../data/events';
 import './RecentEvents.css';
-import bannerImg from '../../assets/slrtce-banner.png';
-import gameforgeImg from '../../assets/events/gameforge/gameforge-cover.jpg';
-import aiFusionImg from '../../assets/events/ai-fusion/ai-fusion-cover.jpg';
-
-const recentEvents = [
-  {
-    id: '1',
-    title: 'GameForge 2026 Hackathon',
-    description: '24-hour game development sprint empowering developers to build next-gen interactive engines.',
-    category: 'GameDev & AI',
-    date: 'OCT 2026',
-    image: gameforgeImg,
-  },
-  {
-    id: '2',
-    title: 'AI Fusion Summit',
-    description: 'Deep dive into Generative AI architectures, LLM fine-tuning, and neural network deployments.',
-    category: 'Innovation',
-    date: 'SEP 2026',
-    image: aiFusionImg,
-  },
-  {
-    id: '3',
-    title: 'Cloud & Tech Talks',
-    description: 'Interactive sessions with industry leaders on microservices and scalable cloud computing.',
-    category: 'Industry Insights',
-    date: 'AUG 2026',
-    image: bannerImg,
-  },
-];
 
 const RecentEvents = () => {
-  const handleScrollToSummit = (e) => {
-    e.preventDefault();
-    const target = document.querySelector('#meta-summit');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="events" className="recent-events-section">
+    <section id="events" className="recent-events-section" aria-labelledby="recent-events-heading">
       <div className="recent-events-container">
-        {/* Section Header */}
-        <div className="events-header">
-          <h2>RECENT EVENTS</h2>
-          <p className="events-subtext">A look back at our recent hackathons, technical summits, and expert workshops at SLRTCE.</p>
+        <div className="events-header-split">
+          <div className="events-header-left">
+            <span className="events-kicker font-mono">Departmental Highlights</span>
+            <h2 id="recent-events-heading">Recent Events &amp; Labs</h2>
+            <p className="events-subtext">
+              Verified hackathons, hands-on technical workshops, and leadership sessions hosted by ITSA at SLRTCE.
+            </p>
+          </div>
+
+          <Link to="/events" className="events-archive-link">
+            <span>View Full Archive</span>
+            <ArrowRight size={16} className="archive-arrow" />
+          </Link>
         </div>
 
-        {/* 3 Full Photo Cards (Matching Reference Layout) */}
         <div className="events-photo-grid">
-          {recentEvents.map((event) => (
-            <div key={event.id} className="photo-event-card">
-              <img src={event.image} alt={event.title} className="card-bg-image" loading="lazy" />
-              <div className="card-dark-overlay" />
+          {homeRecentEvents.map((event, idx) => (
+            <motion.div
+              key={event.id}
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: shouldReduceMotion ? 0.2 : 0.6,
+                delay: shouldReduceMotion ? 0 : idx * 0.1,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+            >
+              <Link
+                to="/events"
+                className="photo-event-card"
+                aria-label={`Explore ${event.homeTitle || event.title} in Events Archive`}
+              >
+                <img
+                  src={event.coverImage}
+                  alt={event.homeTitle || event.title}
+                  className="card-bg-image"
+                  loading="lazy"
+                />
+                <div className="card-dark-overlay" />
 
-              <div className="card-bottom-info">
-                <p className="card-quote">"{event.description}"</p>
-                <div className="card-meta">
-                  <span className="card-author">— {event.title}</span>
-                  <span className="card-role">{event.category} • {event.date}</span>
+                <div className="card-top-row font-mono">
+                  <span>{event.category}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{event.homeDate || event.datePreview}</span>
                 </div>
-              </div>
-            </div>
-          ))}
-        </div>
 
-        {/* Explore More Events Anchor */}
-        <div className="events-cta-wrapper">
-          <a 
-            href="#meta-summit" 
-            className="explore-events-btn"
-            onClick={handleScrollToSummit}
-            aria-label="Scroll to view the upcoming Meta Summit flagship event"
-          >
-            VIEW UPCOMING FLAGSHIP SUMMIT <span className="arrow" aria-hidden="true">↓</span>
-          </a>
+                <div className="card-bottom-info">
+                  <h3 className="card-event-title">{event.homeTitle || event.title}</h3>
+                  <p className="card-event-desc">{event.homeDescription || event.description}</p>
+                  <div className="card-meta-footer">
+                    <span className="card-venue font-mono">{event.homeVenue || event.venue}</span>
+                    <span className="card-open-hint">
+                      <span>Details</span>
+                      <ArrowUpRight size={15} className="open-hint-icon" />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

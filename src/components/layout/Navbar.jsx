@@ -1,11 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import logoImg from '../../assets/itsa-logo.png';
 import './Navbar.css';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const hamburgerBtnRef = useRef(null);
   const drawerRef = useRef(null);
   const location = useLocation();
@@ -17,6 +19,13 @@ export default function Navbar() {
     { label: 'Meta Summit', path: '/meta-summit', isHash: false },
   ];
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   // Mobile drawer keyboard and focus management
   useEffect(() => {
     if (!mobileMenuOpen) {
@@ -24,10 +33,8 @@ export default function Navbar() {
       return;
     }
 
-    // Lock background scroll
     document.body.style.overflow = 'hidden';
 
-    // Focus the first interactive element inside the drawer
     const focusableElements = drawerRef.current?.querySelectorAll(
       'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
     );
@@ -37,7 +44,6 @@ export default function Navbar() {
     firstElement?.focus();
 
     const handleKeyDown = (e) => {
-      // Escape to close
       if (e.key === 'Escape') {
         e.preventDefault();
         setMobileMenuOpen(false);
@@ -45,7 +51,6 @@ export default function Navbar() {
         return;
       }
 
-      // Tab trapping
       if (e.key === 'Tab') {
         if (e.shiftKey) {
           if (document.activeElement === firstElement) {
@@ -86,17 +91,18 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="navbar-wrap">
+      <div className={`navbar-top-rail ${scrolled ? 'is-scrolled' : ''}`} aria-hidden="true" />
+      <header className={`navbar-wrap ${scrolled ? 'is-scrolled' : ''}`}>
         <nav className="navbar" aria-label="Main navigation">
           {/* Brand Logo & Title on Left */}
           <Link to="/" className="brand" aria-label="ITSA Home">
-            <img 
-              src={logoImg} 
-              alt="ITSA Logo" 
+            <img
+              src={logoImg}
+              alt="ITSA Logo"
               className="brand-logo-img"
               onError={(e) => { e.target.style.display = 'none'; }}
             />
-            ITSA
+            <span>ITSA</span>
           </Link>
 
           {/* Nav Links */}
@@ -104,19 +110,31 @@ export default function Navbar() {
             {navLinks.map((link) => (
               <li key={link.label}>
                 {link.isHash ? (
-                  <Link 
+                  <Link
                     to={link.path}
                     onClick={(e) => handleHashClick(e, link.hashId)}
                   >
                     {link.label}
                   </Link>
                 ) : (
-                  <NavLink 
+                  <NavLink
                     to={link.path}
                     className={({ isActive }) => (isActive ? 'active' : '')}
                     end={link.path === '/'}
                   >
-                    {link.label}
+                    {({ isActive }) => (
+                      <>
+                        <span>{link.label}</span>
+                        {isActive && (
+                          <motion.span
+                            layoutId="navbar-active-underline"
+                            className="nav-active-underline"
+                            transition={{ type: 'spring', stiffness: 460, damping: 36 }}
+                            aria-hidden="true"
+                          />
+                        )}
+                      </>
+                    )}
                   </NavLink>
                 )}
               </li>
@@ -139,14 +157,14 @@ export default function Navbar() {
       </header>
 
       {/* Mobile Drawer */}
-      <div 
+      <div
         className={`mobile-nav-drawer ${mobileMenuOpen ? 'open' : ''}`}
         aria-hidden={!mobileMenuOpen}
         onClick={(e) => {
           if (e.target === e.currentTarget) closeMobileMenu();
         }}
       >
-        <div 
+        <div
           ref={drawerRef}
           className="mobile-drawer-inner"
           role="dialog"
@@ -154,7 +172,7 @@ export default function Navbar() {
           aria-label="Mobile navigation menu"
         >
           <div className="drawer-header">
-            <span className="circuit-tag">• NAVIGATION CIRCUIT</span>
+            <span className="drawer-brand-label">Navigation</span>
             <button
               type="button"
               className="drawer-close-btn"
