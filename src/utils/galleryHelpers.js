@@ -46,6 +46,7 @@ export function buildGalleryItems(events = [], initiatives = []) {
       category: 'Initiatives',
       date: item.category || 'SLRTCE IT',
       venue: 'Department of IT',
+      imagePosition: item.imagePosition || null,
     });
   }
 

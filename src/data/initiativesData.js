@@ -34,10 +34,18 @@ const rawInitiatives = [
     imageFile: 'mentorship.jpeg',
   },
   {
+    title: 'Technical Mentorship',
+    category: 'Mentorship',
+    desc: 'Peer-guided technical mentoring, lab walkthroughs, and project feedback from faculty and senior leads.',
+    imageFile: 'technical.jpeg',
+    imagePosition: 'center 74%',
+  },
+  {
     title: 'Workshops & Bootcamps',
     category: 'Skill Building',
     desc: 'Practical lab sessions covering Web Engineering, Cloud Infrastructure, and Applied AI.',
     imageFile: 'workshop.jpeg',
+    imagePosition: 'center 76%',
   },
   {
     title: 'Innovation Hub',
@@ -53,4 +61,5 @@ export const initiativesData = rawInitiatives.map((item, idx) => ({
   category: item.category,
   desc: item.desc,
   src: resolveInitiativePhoto(item.imageFile),
+  imagePosition: item.imagePosition || null,
 }));

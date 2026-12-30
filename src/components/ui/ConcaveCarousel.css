@@ -95,6 +95,16 @@
   transform: scale(1.36);
 }
 
+.concave-panel-img.is-custom-focus {
+  transform: scale(1);
+  transform-origin: center;
+}
+
+.concave-panel-wrapper:hover .concave-panel-img.is-custom-focus,
+.concave-panel-wrapper.is-active-panel .concave-panel-img.is-custom-focus {
+  transform: scale(1.04);
+}
+
 /* Dim Vignette */
 .concave-dim-overlay {
   position: absolute;

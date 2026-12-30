@@ -43,6 +43,15 @@
   transform: scale(1.18);
 }
 
+.events-hero-bg-slide.is-custom-focus {
+  transform: scale(1.04);
+  transform-origin: center;
+}
+
+.events-hero-bg-slide.is-custom-focus.is-active {
+  transform: scale(1);
+}
+
 .events-hero-gradient-overlay {
   position: absolute;
   inset: 0;

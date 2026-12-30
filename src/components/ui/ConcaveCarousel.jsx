@@ -276,7 +276,8 @@ export default function ConcaveCarousel({
                   <img
                     src={item.src}
                     alt={item.title || 'Initiative'}
-                    className="concave-panel-img"
+                    className={`concave-panel-img ${item.imagePosition ? 'is-custom-focus' : ''}`}
+                    style={item.imagePosition ? { objectPosition: item.imagePosition } : undefined}
                     loading="lazy"
                     draggable={false}
                   />
@@ -312,7 +313,8 @@ export default function ConcaveCarousel({
                     <img
                       src={item.src}
                       alt=""
-                      className="concave-panel-img"
+                      className={`concave-panel-img ${item.imagePosition ? 'is-custom-focus' : ''}`}
+                      style={item.imagePosition ? { objectPosition: item.imagePosition } : undefined}
                       draggable={false}
                     />
                     <div className="concave-reflection-fade" />

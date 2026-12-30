@@ -26,6 +26,7 @@
 import hackathonImg from '../assets/initiatives/hackathons.jpeg';
 import workshopImg from '../assets/initiatives/workshop.jpeg';
 import mentorshipImg from '../assets/initiatives/mentorship.jpeg';
+import technicalImg from '../assets/initiatives/technical.jpeg';
 
 // Automatically discover every image inside src/assets/events/**
 const eventAssetModules = import.meta.glob(
@@ -256,6 +257,15 @@ export const eventHeroSlides = [
     label: 'Hands-on Technical Workshops',
     subtitle:
       'Interactive laboratory workshops covering component architecture, open-source git workflows, and hands-on software development principles.',
+    bgPosition: 'center 58%',
+  },
+  {
+    id: 'mentorship',
+    image: technicalImg,
+    label: 'Technical Mentorship',
+    subtitle:
+      'Peer-guided technical mentoring, lab walkthroughs, and project feedback connecting faculty, seniors, and student builders.',
+    bgPosition: 'center 56%',
   },
   {
     id: 'campus',

@@ -20,7 +20,7 @@ test('buildGalleryItems deduplicates images and preserves event metadata', () =>
   ];
   const initiatives = [
     { id: '01', title: 'Labs', category: 'Skill Building', src: '/b.jpg' },
-    { id: '02', title: 'Mentorship', category: 'Community', src: '/c.jpg' },
+    { id: '02', title: 'Mentorship', category: 'Community', src: '/c.jpg', imagePosition: 'center 74%' },
   ];
 
   const items = buildGalleryItems(events, initiatives);
@@ -29,6 +29,7 @@ test('buildGalleryItems deduplicates images and preserves event metadata', () =>
   assert.equal(items[0].category, 'Hackathons');
   assert.equal(items[1].src, '/b.jpg');
   assert.equal(items[2].category, 'Initiatives');
+  assert.equal(items[2].imagePosition, 'center 74%');
 });
 
 test('deriveGalleryCategories and filterGalleryItems work safely', () => {

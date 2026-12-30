@@ -4,7 +4,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X, ArrowUpRight } from 'lucide-react';
 import './PhotoGrid.css';
 
-function GalleryImage({ src, alt, className = '' }) {
+function GalleryImage({ src, alt, className = '', style }) {
   const [failed, setFailed] = useState(false);
 
   if (!src || failed) {
@@ -20,6 +20,7 @@ function GalleryImage({ src, alt, className = '' }) {
       src={src}
       alt={alt}
       className={className}
+      style={style}
       loading="lazy"
       draggable={false}
       referrerPolicy="no-referrer"
@@ -99,7 +100,12 @@ export default function PhotoGrid({ items = [] }) {
             }}
           >
             <div className="gallery-grid-media">
-              <GalleryImage src={item.src} alt={item.alt} className="gallery-grid-img" />
+              <GalleryImage
+                src={item.src}
+                alt={item.alt}
+                className="gallery-grid-img"
+                style={item.imagePosition ? { objectPosition: item.imagePosition } : undefined}
+              />
               <span className="gallery-grid-scrim" aria-hidden="true" />
               <span className="gallery-grid-expand" aria-hidden="true">
                 <ArrowUpRight size={16} />

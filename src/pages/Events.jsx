@@ -163,8 +163,11 @@ export default function Events() {
           {eventHeroSlides.map((slide, index) => (
             <div
               key={slide.id}
-              className={`events-hero-bg-slide ${index === activeSlide ? 'is-active' : ''}`}
-              style={{ backgroundImage: `url(${slide.image})` }}
+              className={`events-hero-bg-slide ${slide.bgPosition ? 'is-custom-focus' : ''} ${index === activeSlide ? 'is-active' : ''}`}
+              style={{
+                backgroundImage: `url(${slide.image})`,
+                ...(slide.bgPosition ? { backgroundPosition: slide.bgPosition } : {}),
+              }}
             />
           ))}
           <div className="events-hero-gradient-overlay" />
