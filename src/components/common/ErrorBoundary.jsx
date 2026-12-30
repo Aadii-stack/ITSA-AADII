@@ -14,8 +14,9 @@ export default class ErrorBoundary extends React.Component {
 
   componentDidCatch(error, errorInfo) {
     this.setState({ errorInfo });
-    // Log to console for observability
-    console.error('[ITSA Circuit ErrorBoundary caught exception]:', error, errorInfo);
+    if (import.meta.env.DEV) {
+      console.error('ErrorBoundary caught exception:', error, errorInfo);
+    }
   }
 
   handleReload = () => {
@@ -29,28 +30,24 @@ export default class ErrorBoundary extends React.Component {
 
   render() {
     if (this.state.hasError) {
+      const showDetails = import.meta.env.DEV && this.state.error;
+
       return (
         <div className="circuit-error-wrapper" role="alert" aria-live="assertive">
           <div className="circuit-error-card">
-            {/* Top Badge */}
-            <div className="circuit-error-tag font-mono">
-              <span className="error-signal-dot" aria-hidden="true" />
-              <span>CIRCUIT MALFUNCTION // RUNTIME_INTERRUPT</span>
-            </div>
-
             <div className="circuit-error-icon-box" aria-hidden="true">
-              <AlertTriangle size={36} />
+              <AlertTriangle size={32} />
             </div>
 
             <h1 className="circuit-error-title font-display">
-              Subsystem Desynchronized
+              Something went wrong
             </h1>
 
             <p className="circuit-error-desc">
-              An unexpected failure occurred while rendering this interface node. The application topology prevented total crash and isolated the malfunction.
+              This page ran into an unexpected error. Try reloading the page or returning to the home page.
             </p>
 
-            {this.state.error && (
+            {showDetails && (
               <div className="circuit-error-debug font-mono" tabIndex={0} aria-label="Error details">
                 <code>{this.state.error.message || String(this.state.error)}</code>
               </div>
@@ -63,7 +60,7 @@ export default class ErrorBoundary extends React.Component {
                 onClick={this.handleReload}
               >
                 <RefreshCw size={16} />
-                <span>Reinitialize Subsystem</span>
+                <span>Reload page</span>
               </button>
 
               <button
@@ -72,7 +69,7 @@ export default class ErrorBoundary extends React.Component {
                 onClick={this.handleReset}
               >
                 <Home size={16} />
-                <span>Return to Command Center</span>
+                <span>Go home</span>
               </button>
             </div>
           </div>

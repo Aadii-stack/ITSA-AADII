@@ -62,8 +62,8 @@
 .about-redirect-text h2 {
   font-family: var(--font-display);
   font-size: clamp(1.85rem, 3.2vw, 2.7rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  letter-spacing: 0.005em;
   line-height: 1.1;
   color: #ffffff;
   margin: 0 0 14px 0;

@@ -53,20 +53,20 @@ export default function Hero() {
         <LetterGlitch
           backgroundColor="#08070b"
           baseColor="#b793d2"
-          glitchColors={['#b793d2', '#8f5fe8', '#e2d1f9', '#ffffff']}
+          glitchColors={['#b793d2', '#8f5fe8', '#dcc5ee', '#ffffff']}
           fontSize={14}
-          spacing={0.6}
-          density={0.88}
-          baseOpacity={0.25}
-          glitchAmount={0.6}
-          speed={1}
+          spacing={0.62}
+          density={0.9}
+          baseOpacity={0.28}
+          glitchAmount={0.45}
+          speed={0.65}
           smooth={true}
           interactive={true}
-          cursorRadius={160}
+          cursorRadius={170}
           clickEffect="tear"
-          flow={0.55}
-          centerFade={0.35}
-          edgeFade={0.08}
+          flow={0.6}
+          centerFade={0.42}
+          edgeFade={0.12}
           intro={true}
         />
         <div className="hero-video-overlay" />

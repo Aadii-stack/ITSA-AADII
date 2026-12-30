@@ -158,35 +158,11 @@ h1, h2, h3, h4, h5, h6 {
   white-space: nowrap;
 }
 
-.circuit-divider {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  width: 100%;
-  margin: 2.5rem 0;
-}
-
-.circuit-divider::before,
-.circuit-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--color-border-subtle), transparent);
-}
-
-.circuit-divider-node {
-  width: 5px;
-  height: 5px;
-  background: var(--color-gold);
-  border-radius: 50%;
-  opacity: 0.7;
-}
-
 /* Editorial Tagline */
 .tagline-callout {
   font-family: var(--font-display);
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   color: var(--color-gold);
 }
 

@@ -2,21 +2,12 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, RotateCw } from 'lucide-react';
 import './CoreCommittee.css';
-import placeholderImg from '../../assets/slrtce-logo.png';
-import itsaLogo from '../../assets/itsa-logo.png';
+import { siteConfig } from '../../data/siteConfig';
 import { coreCommittee, teamConfig } from '../../data/teamData';
+import { isMeaningfulProfileUrl } from '../../utils/urlSafety';
 
-const isValidUrl = (url) => {
-  if (!url) return false;
-  const trimmed = url.trim().replace(/\/$/, '');
-  const genericRoots = [
-    'https://linkedin.com',
-    'https://github.com',
-    'https://github.com/unknown-here-now',
-    'https://www.linkedin.com',
-  ];
-  return !genericRoots.includes(trimmed);
-};
+const placeholderImg = siteConfig.slrtceLogo;
+const itsaLogo = siteConfig.logo;
 
 const CoreCommittee = ({ members = coreCommittee }) => {
   const [activeFlippedId, setActiveFlippedId] = useState(null);
@@ -49,16 +40,16 @@ const CoreCommittee = ({ members = coreCommittee }) => {
           </span>
           <h2 id="core-committee-heading">Meet Our Core Committee</h2>
           <p className="committee-sub">
-            Hover any portrait for 3D elevation · Click or press Enter on any card to read their bio and verified profiles.
+            Select any card to view their bio and links.
           </p>
         </motion.div>
 
         <div className="committee-grid">
           {members.map((member, idx) => {
             const isFlipped = activeFlippedId === member.id;
-            const hasLinkedin = isValidUrl(member.socials?.linkedin);
-            const hasGithub = isValidUrl(member.socials?.github);
-            const hasSocials = hasLinkedin || hasGithub;
+            const linkedinHref = isMeaningfulProfileUrl(member.socials?.linkedin);
+            const githubHref = isMeaningfulProfileUrl(member.socials?.github);
+            const hasSocials = Boolean(linkedinHref || githubHref);
 
             return (
               <motion.div
@@ -120,11 +111,11 @@ const CoreCommittee = ({ members = coreCommittee }) => {
                     <p className="back-bio-text">{member.bio}</p>
 
                     <div className="social-links-row">
-                      {hasLinkedin && (
+                      {linkedinHref && (
                         <a
-                          href={member.socials.linkedin}
+                          href={linkedinHref}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           className="social-btn"
                           tabIndex={isFlipped ? 0 : -1}
                           aria-label={`${member.name} on LinkedIn (opens in new tab)`}
@@ -134,11 +125,11 @@ const CoreCommittee = ({ members = coreCommittee }) => {
                           <ArrowUpRight size={13} aria-hidden="true" />
                         </a>
                       )}
-                      {hasGithub && (
+                      {githubHref && (
                         <a
-                          href={member.socials.github}
+                          href={githubHref}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           className="social-btn"
                           tabIndex={isFlipped ? 0 : -1}
                           aria-label={`${member.name} on GitHub (opens in new tab)`}

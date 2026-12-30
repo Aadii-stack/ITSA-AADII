@@ -127,7 +127,7 @@
   font-size: clamp(2.4rem, 5.2vw, 4.4rem);
   font-weight: 700;
   color: #ffffff;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.01em;
   line-height: 1;
   margin: 0 0 10px 0;
   text-shadow: 0 0 32px rgba(183, 147, 210, 0.4);
@@ -211,7 +211,7 @@
 .vip-text {
   font-family: var(--font-display);
   font-size: 1.9rem;
-  font-weight: 800;
+  font-weight: 700;
   color: #ffffff;
   letter-spacing: 0.22em;
   writing-mode: vertical-rl;

@@ -84,7 +84,7 @@
 .footer-brand-title {
   font-family: var(--font-display);
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--color-warm-white);
   letter-spacing: 0.03em;
   line-height: 1.1;
@@ -107,7 +107,7 @@
 .footer-tagline-motto {
   display: block;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--color-gold);
   font-size: 0.95rem;
   letter-spacing: 0.05em;

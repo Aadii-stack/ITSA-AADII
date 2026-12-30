@@ -3,10 +3,12 @@ import { Link, useLocation } from 'react-router-dom';
 import { siteConfig } from '../../data/siteConfig';
 import { ArrowUpRight, MapPin, Mail } from 'lucide-react';
 import { WebCorner } from '../meta/MetaDecor';
+import { safeExternalHref } from '../../utils/urlSafety';
 import './Footer.css';
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
   const { pathname } = useLocation();
 
   // Meta Summit applies its own cinematic footer accents; every other route keeps default tokens
@@ -54,11 +56,11 @@ export default function Footer() {
         </>
       )}
 
-      {/* Circuit accent border on top */}
+      {/* Top border rule (Meta Summit keeps its themed node accents) */}
       <div className="footer-top-rule">
-        <span className="footer-circuit-node left"></span>
+        {isMetaSummit && <span className="footer-circuit-node left" aria-hidden="true"></span>}
         <div className="footer-rule-line"></div>
-        <span className="footer-circuit-node right"></span>
+        {isMetaSummit && <span className="footer-circuit-node right" aria-hidden="true"></span>}
       </div>
 
       <div className="container-wide footer-content">
@@ -87,7 +89,7 @@ export default function Footer() {
             </div>
 
             <div className="footer-college-tag">
-              <span className="circuit-dot"></span>
+              {isMetaSummit && <span className="circuit-dot" aria-hidden="true"></span>}
               <span>{siteConfig.department}</span>
             </div>
             <p className="footer-institution">{siteConfig.institution}</p>
@@ -110,6 +112,11 @@ export default function Footer() {
               <li>
                 <Link to={siteConfig.links.events} className="footer-link">
                   Events Archive
+                </Link>
+              </li>
+              <li>
+                <Link to={siteConfig.links.gallery} className="footer-link">
+                  Visual Gallery
                 </Link>
               </li>
               <li>
@@ -152,19 +159,23 @@ export default function Footer() {
             <div className="footer-socials-group">
               <span className="footer-sublabel">Official Socials</span>
               <div className="footer-social-chips">
-                {siteConfig.socials.map((social) => (
-                  <a
-                    key={social.name}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="footer-social-chip"
-                    aria-label={`ITSA on ${social.name}`}
-                  >
-                    <span>{social.name}</span>
-                    <ArrowUpRight size={12} />
-                  </a>
-                ))}
+                {siteConfig.socials.map((social) => {
+                  const href = safeExternalHref(social.url);
+                  if (!href) return null;
+                  return (
+                    <a
+                      key={social.name}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="footer-social-chip"
+                      aria-label={`ITSA on ${social.name}`}
+                    >
+                      <span>{social.name}</span>
+                      <ArrowUpRight size={12} />
+                    </a>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -174,7 +185,7 @@ export default function Footer() {
         <div className="footer-bottom-bar">
           <div className="footer-bottom-left">
             <p className="copyright-text">
-              © {currentYear} Information Technology Student Association (ITSA), SLRTCE.
+              © {CURRENT_YEAR} Information Technology Student Association (ITSA), SLRTCE.
             </p>
             <p className="affiliation-subtext">
               Constituent student association under Shree L. R. Tiwari College of Engineering.

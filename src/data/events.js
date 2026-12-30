@@ -25,7 +25,6 @@
 
 import hackathonImg from '../assets/initiatives/hackathons.jpeg';
 import workshopImg from '../assets/initiatives/workshop.jpeg';
-import technicalImg from '../assets/initiatives/technical.jpeg';
 import mentorshipImg from '../assets/initiatives/mentorship.jpeg';
 
 // Automatically discover every image inside src/assets/events/**
@@ -257,13 +256,6 @@ export const eventHeroSlides = [
     label: 'Hands-on Technical Workshops',
     subtitle:
       'Interactive laboratory workshops covering component architecture, open-source git workflows, and hands-on software development principles.',
-  },
-  {
-    id: 'technical',
-    image: technicalImg,
-    label: 'Cloud & Infrastructure Labs',
-    subtitle:
-      'Deep-dive explorations of containerization, scalable cloud infrastructure, and automated deployment pipelines guiding student projects to industry standards.',
   },
   {
     id: 'campus',

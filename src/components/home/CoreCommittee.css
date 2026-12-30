@@ -28,8 +28,8 @@
 .committee-header h2 {
   font-family: var(--font-display);
   font-size: clamp(2rem, 3.6vw, 2.75rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  font-weight: 700;
+  letter-spacing: 0.005em;
   color: var(--color-warm-white);
   margin: 0 0 0.75rem;
 }
@@ -189,10 +189,10 @@
 .popout-name {
   font-family: var(--font-display);
   font-size: 1.18rem;
-  font-weight: 800;
+  font-weight: 700;
   color: #ffffff;
   margin: 0.1rem 0 0;
-  letter-spacing: -0.015em;
+  letter-spacing: 0.005em;
 }
 
 .popout-dept {
@@ -258,10 +258,10 @@
 .back-member-name {
   font-family: var(--font-display);
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: 700;
   color: #ffffff;
   margin: 0.3rem 0 0.75rem;
-  letter-spacing: -0.015em;
+  letter-spacing: 0.005em;
 }
 
 .back-bio-text {

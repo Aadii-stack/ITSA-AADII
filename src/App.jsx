@@ -10,6 +10,7 @@ import './App.css';
 // Code-split route components for optimal initial payload
 const About = lazy(() => import('./pages/About'));
 const Events = lazy(() => import('./pages/Events'));
+const Gallery = lazy(() => import('./pages/Gallery'));
 const Team = lazy(() => import('./pages/Team'));
 const MetaSummit = lazy(() => import('./pages/MetaSummit'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -41,6 +42,7 @@ export default function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/events" element={<Events />} />
+                <Route path="/gallery" element={<Gallery />} />
                 <Route path="/team" element={<Team />} />
                 <Route path="/meta-summit" element={<MetaSummit />} />
                 <Route path="*" element={<NotFound />} />

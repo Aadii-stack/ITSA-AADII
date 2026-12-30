@@ -1,8 +1,10 @@
 import React from 'react';
 import { Calendar, MapPin, Users, ArrowUpRight } from 'lucide-react';
+import { safeExternalHref } from '../../utils/urlSafety';
 import './EventCard.css';
 
 export default function EventCard({ event, isUpcoming = false }) {
+  const safeRegistrationUrl = safeExternalHref(event.registrationUrl);
   return (
     <article className={`event-archive-card ${isUpcoming ? 'upcoming' : 'past'}`}>
       {event.poster && (
@@ -63,9 +65,9 @@ export default function EventCard({ event, isUpcoming = false }) {
             )}
           </div>
 
-          {isUpcoming && event.registrationUrl && (
+          {isUpcoming && safeRegistrationUrl && (
             <a
-              href={event.registrationUrl}
+              href={safeRegistrationUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="event-register-cta"

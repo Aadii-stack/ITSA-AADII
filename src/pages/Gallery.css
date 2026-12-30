@@ -5,63 +5,145 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  padding-top: clamp(5.5rem, 8vw, 6.5rem);
+  overflow-x: clip;
+  padding-top: clamp(5.75rem, 8vw, 6.85rem);
+  padding-bottom: clamp(3rem, 5vw, 4.5rem);
+}
+
+.gallery-ambient-aura {
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 960px);
+  height: 440px;
+  background: radial-gradient(ellipse at center, rgba(183, 147, 210, 0.14) 0%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gallery-ambient-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(183, 147, 210, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(183, 147, 210, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: radial-gradient(circle at 50% 24%, black 0%, transparent 76%);
+  -webkit-mask-image: radial-gradient(circle at 50% 24%, black 0%, transparent 76%);
 }
 
 .gallery-header-strip {
   position: relative;
-  z-index: 5;
+  z-index: 2;
   text-align: center;
-  padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+  padding-bottom: 1rem;
 }
 
-.gallery-top-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.75rem;
+.gallery-kicker {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   color: var(--color-lavender);
-  letter-spacing: 0.08em;
-  background: var(--color-lavender-dim);
-  border: 1px solid var(--color-lavender-border);
-  padding: 0.25rem 0.75rem;
-  border-radius: var(--radius-pill);
-  margin-bottom: 0.75rem;
-}
-
-.gallery-top-badge .circuit-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-lavender);
-  box-shadow: 0 0 8px var(--color-lavender-glow);
+  margin: 0 0 0.75rem;
 }
 
 .gallery-main-title {
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-  font-weight: 800;
+  font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+  font-weight: 700;
   color: var(--color-warm-white);
-  letter-spacing: -0.02em;
-  margin-bottom: 0.5rem;
+  letter-spacing: 0.008em;
+  line-height: 1.1;
+  margin: 0 auto 0.85rem;
+  max-width: 780px;
+  text-wrap: balance;
 }
 
 .gallery-main-subtitle {
-  font-size: 0.95rem;
+  font-size: clamp(0.95rem, 1.2vw, 1.04rem);
   color: var(--color-text-secondary);
-  max-width: 650px;
-  margin: 0 auto;
-  line-height: 1.5;
+  max-width: 580px;
+  margin: 0 auto 1.35rem;
+  line-height: 1.58;
 }
 
-.gallery-stage-container {
+.gallery-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.gallery-filter-bar {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border-radius: 12px;
+  background: rgba(18, 15, 28, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gallery-filter-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0.52rem 0.95rem;
+  min-height: 40px;
+  border-radius: 9px;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.gallery-filter-btn:hover {
+  color: #ffffff;
+  background: rgba(183, 147, 210, 0.1);
+}
+
+.gallery-filter-btn.is-active {
+  color: #08070b;
+  background: #e4cff6;
+}
+
+.gallery-count-line {
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.46);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.gallery-stage-section {
+  position: relative;
+  z-index: 2;
   flex: 1;
   width: 100%;
-  min-height: 680px;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
+  flex-direction: column;
+  padding-top: 1rem;
+}
+
+@media (max-width: 640px) {
+  .gallery-filter-bar {
+    width: 100%;
+  }
+
+  .gallery-filter-btn {
+    min-height: 44px;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.82rem;
+  }
 }

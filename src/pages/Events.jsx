@@ -282,36 +282,34 @@ export default function Events() {
         </div>
       </section>
 
-      {/* Section 1: Upcoming Events */}
-      <section
-        id="upcoming-section"
-        className="upcoming-events-section section-py-sm"
-        aria-labelledby="upcoming-heading"
-      >
-        <div className="container-wide">
-          <div className="section-header-row">
-            <div>
-              <span className="events-section-kicker font-mono">Current Semester</span>
-              <h2 id="upcoming-heading" className="section-title">
-                Upcoming Events
-              </h2>
+      {/* Section 1: Upcoming Events (shown above archive when events are scheduled) */}
+      {upcomingEvents.length > 0 && (
+        <section
+          id="upcoming-section"
+          className="upcoming-events-section section-py-sm"
+          aria-labelledby="upcoming-heading"
+        >
+          <div className="container-wide">
+            <div className="section-header-row">
+              <div>
+                <span className="events-section-kicker font-mono">Current Semester</span>
+                <h2 id="upcoming-heading" className="section-title">
+                  Upcoming Events
+                </h2>
+              </div>
+              <span className="event-count-label font-mono">
+                {upcomingEvents.length} Scheduled
+              </span>
             </div>
-            <span className="event-count-label font-mono">
-              {upcomingEvents.length} Scheduled
-            </span>
-          </div>
 
-          {upcomingEvents.length > 0 ? (
             <div className="events-grid">
               {upcomingEvents.map((evt) => (
                 <EventCard key={evt.id} event={evt} isUpcoming={true} />
               ))}
             </div>
-          ) : (
-            <EmptyUpcomingState />
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
 
       {/* Section 2: Past Events Archive */}
       <section
@@ -458,6 +456,22 @@ export default function Events() {
           </div>
         </div>
       </section>
+
+      {/* Upcoming Events empty notice tucked cleanly below archive when none are scheduled */}
+      {upcomingEvents.length === 0 && (
+        <section
+          id="upcoming-section"
+          className="upcoming-events-section section-py-sm"
+          aria-labelledby="upcoming-heading"
+        >
+          <div className="container-wide">
+            <h2 id="upcoming-heading" className="section-title upcoming-fallback-title">
+              Upcoming Events
+            </h2>
+            <EmptyUpcomingState />
+          </div>
+        </section>
+      )}
 
       {/* Section 3: Event Detail Overlay (Modal) */}
       <AnimatePresence>

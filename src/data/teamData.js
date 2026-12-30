@@ -14,7 +14,9 @@
  * ============================================================================
  */
 
-import slrtceCrest from '../assets/slrtce-logo.png';
+import { siteConfig } from './siteConfig';
+
+const slrtceCrest = siteConfig.slrtceLogo;
 
 // Automatically discover every photo inside src/assets/team/
 const teamPhotoModules = import.meta.glob(

@@ -22,12 +22,6 @@ function resolveInitiativePhoto(imageFile) {
 
 const rawInitiatives = [
   {
-    title: 'Technical Mentorship',
-    category: 'Mentorship',
-    desc: 'Guiding students through modern tech stacks, career roadmaps, and real-world engineering standards.',
-    imageFile: 'technical.jpeg',
-  },
-  {
     title: 'Hackathons & Sprints',
     category: 'Competitions',
     desc: 'Hands-on coding marathons and rapid prototype builds like GameForge and AI-Fusion.',

@@ -46,9 +46,9 @@
 .team-main-title {
   font-family: var(--font-display);
   font-size: clamp(2.4rem, 5vw, 4rem);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--color-warm-white);
-  letter-spacing: -0.035em;
+  letter-spacing: 0.005em;
   line-height: 1.08;
   margin: 0 0 1.15rem;
 }
@@ -99,7 +99,7 @@
   background: linear-gradient(135deg, #f3ebfa 0%, #c8a7e0 48%, #9e74c1 100%);
   border-color: transparent;
   font-weight: 700;
-  box-shadow: 0 8px 24px rgba(183, 147, 210, 0.3);
+  box-shadow: 0 4px 12px rgba(183, 147, 210, 0.16);
 }
 
 .team-jump-btn:focus-visible {

@@ -2,9 +2,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { RotateCw, X } from 'lucide-react';
 import './FacultyCommittee.css';
-import placeholderImg from '../../assets/slrtce-logo.png';
-import itsaLogo from '../../assets/itsa-logo.png';
+import { siteConfig } from '../../data/siteConfig';
 import { facultyAdvisors } from '../../data/teamData';
+
+const placeholderImg = siteConfig.slrtceLogo;
+const itsaLogo = siteConfig.logo;
 
 const FacultyCommittee = ({ faculties = facultyAdvisors }) => {
   const [flippedCardId, setFlippedCardId] = useState(null);
@@ -113,7 +115,6 @@ const FacultyCommittee = ({ faculties = facultyAdvisors }) => {
                     <div className="faculty-info-front">
                       <span className="faculty-role-label font-mono">{faculty.position}</span>
                       <h3>{faculty.name}</h3>
-                      <p>{faculty.department}</p>
                       <span className="flip-hint font-mono" aria-hidden="true">
                         <RotateCw size={11} />
                         <span>View Role</span>

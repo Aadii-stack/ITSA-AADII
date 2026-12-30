@@ -60,10 +60,10 @@
 .empty-heading {
   font-family: var(--font-display);
   font-size: clamp(1.3rem, 2.4vw, 1.7rem);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--color-warm-white);
   margin: 0;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.005em;
 }
 
 .empty-subtext {
