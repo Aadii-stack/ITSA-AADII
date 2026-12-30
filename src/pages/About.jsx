@@ -11,7 +11,7 @@ import './About.css';
 
 export default function About() {
   useEffect(() => {
-    document.title = 'About ITSA — Vision, Charter & Legacy | SLRTCE';
+    document.title = 'ITSA';
     window.scrollTo(0, 0);
   }, []);
 

@@ -10,7 +10,7 @@ export default function Team() {
   const [activeSection, setActiveSection] = useState('team');
 
   useEffect(() => {
-    document.title = 'Leadership & Committee — ITSA | SLRTCE';
+    document.title = 'ITSA';
     window.scrollTo(0, 0);
   }, []);
 

@@ -6,7 +6,7 @@ import './NotFound.css';
 
 export default function NotFound() {
   useEffect(() => {
-    document.title = 'Page Not Found — ITSA | SLRTCE';
+    document.title = 'ITSA';
     window.scrollTo(0, 0);
   }, []);
 

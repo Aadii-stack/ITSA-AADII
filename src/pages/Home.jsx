@@ -8,7 +8,7 @@ import AboutRedirect from '../components/home/AboutRedirect';
 
 export default function Home() {
   useEffect(() => {
-    document.title = 'ITSA — Information Technology Student Association | SLRTCE';
+    document.title = 'ITSA';
   }, []);
 
   return (

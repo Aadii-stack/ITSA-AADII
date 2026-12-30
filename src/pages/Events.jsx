@@ -33,7 +33,7 @@ export default function Events() {
   const activeThumbRef = useRef(null);
 
   useEffect(() => {
-    document.title = 'Events & Workshops Archive — ITSA | SLRTCE';
+    document.title = 'ITSA';
     window.scrollTo(0, 0);
   }, []);
 

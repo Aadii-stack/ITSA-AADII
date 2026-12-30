@@ -13,7 +13,7 @@ export default function Gallery() {
   const [selectedCategory, setSelectedCategory] = useState('All');
 
   useEffect(() => {
-    document.title = 'Gallery — ITSA Visual Archive | SLRTCE';
+    document.title = 'ITSA';
     window.scrollTo(0, 0);
   }, []);
 
